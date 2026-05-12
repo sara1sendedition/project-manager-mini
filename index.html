@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Focus Planner Dashboard</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <h1>Focus Planner Dashboard</h1>
+      <p class="subtitle">Daily focus first; weekly and monthly work pack into your daily budget and show on Focus and the schedule chart.</p>
+    </div>
+    <div class="streak-card">
+      <span>Daily streak</span>
+      <strong id="streakValue">0 days</strong>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel tabs-panel">
+      <div class="tabs" role="tablist">
+        <button class="tab-button active" data-tab="today" role="tab">Today</button>
+        <button class="tab-button" data-tab="focus" role="tab">Focus</button>
+        <button class="tab-button" data-tab="week" role="tab">This Week</button>
+        <button class="tab-button" data-tab="month" role="tab">This Month</button>
+        <button class="tab-button" data-tab="timeline" role="tab">Schedule</button>
+        <button class="tab-button" data-tab="settings" role="tab">Settings</button>
+      </div>
+      <div class="tab-content active" id="tab-today"></div>
+      <div class="tab-content" id="tab-focus"></div>
+      <div class="tab-content" id="tab-week"></div>
+      <div class="tab-content" id="tab-month"></div>
+      <div class="tab-content" id="tab-timeline"></div>
+      <div class="tab-content" id="tab-settings"></div>
+    </section>
+
+    <section class="panel control-panel">
+      <h2>Add Task</h2>
+      <form id="addTaskForm" class="task-form">
+        <label>
+          Task name
+          <input type="text" id="taskName" required />
+        </label>
+        <label>
+          Horizon
+          <select id="taskHorizon" required>
+            <option value="daily">Daily</option>
+            <option value="weekly">Weekly</option>
+            <option value="monthly">Monthly</option>
+          </select>
+        </label>
+        <label>
+          Bucket
+          <input type="text" id="taskBucket" placeholder="Optional grouping" />
+        </label>
+        <label>
+          Est. minutes
+          <input type="number" id="taskEstimate" min="5" step="5" value="30" required />
+        </label>
+        <button type="submit">Add task</button>
+      </form>
+
+      <div class="stats">
+        <h3>Progress Snapshot</h3>
+        <div id="statsContent"></div>
+      </div>
+    </section>
+  </main>
+
+  <template id="taskTemplate">
+    <article class="task-row">
+      <div class="task-main">
+        <label class="task-check">
+          <input type="checkbox" class="task-complete" />
+          <span class="task-title"></span>
+        </label>
+        <small class="task-meta"></small>
+      </div>
+      <div class="task-controls">
+        <label>
+          Est
+          <input type="number" class="task-estimate" min="5" step="5" />
+        </label>
+        <label>
+          Actual
+          <input type="number" class="task-actual" min="0" step="5" />
+        </label>
+        <button class="delete-task" type="button">Remove</button>
+      </div>
+    </article>
+  </template>
+
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="./app.js"></script>
+</body>
+</html>
